@@ -1,0 +1,63 @@
+@prefix : <https://w3id.org/bchr/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://w3id.org/bchr/ontology#> .
+
+<https://w3id.org/bchr/ontology#> rdf:type owl:Ontology .
+
+#################################################################
+#    Classes (Sustantivos)
+#################################################################
+
+:HumanRemains rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "HumanRemains"@en , "Resto Humano"@es .
+
+:AccessPolicy rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "AccessPolicy"@en , "Política de Acceso"@es .
+
+:OriginContext rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "OriginContext"@en , "Contexto de Origen"@es .
+
+#################################################################
+#    Object Properties (Verbos que unen Clases)
+#################################################################
+
+:hasAccessPolicy rdf:type owl:ObjectProperty ;
+    rdfs:domain :HumanRemains ;
+    rdfs:range :AccessPolicy ;
+    rdfs:label "has access policy"@en , "tiene política de acceso"@es .
+
+:hasOrigin rdf:type owl:ObjectProperty ;
+    rdfs:domain :HumanRemains ;
+    rdfs:range :OriginContext ;
+    rdfs:label "has origin"@en , "tiene origen"@es .
+
+:hasAnatomy rdf:type owl:ObjectProperty ;
+    rdfs:domain :HumanRemains ;
+    rdfs:comment "Apunta a un concepto externo (FMA/AAT)"@es ;
+    rdfs:label "has anatomy"@en , "tiene anatomía"@es .
+
+#################################################################
+#    Data Properties (Adjetivos / Valores)
+#################################################################
+
+:inventoryID rdf:type owl:DatatypeProperty ;
+    rdfs:domain :HumanRemains ;
+    rdfs:range xsd:string ;
+    rdfs:label "inventory ID"@en , "número de inventario"@es .
+
+:claimStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :HumanRemains ;
+    rdfs:range xsd:string ;
+    rdfs:label "claim status"@en , "estado de reclamación"@es .
+
+:isVisuallyRestricted rdf:type owl:DatatypeProperty ;
+    rdfs:domain :HumanRemains ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is visually restricted"@en , "tiene restricción visual"@es .
